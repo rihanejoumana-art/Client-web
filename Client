@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WayMarketTalent — Creator Management & Brand Partnerships</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a, button, input, select, textarea {
+      touch-action: manipulation;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Layout & Views */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pill.green {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .stat-num.green {
+      color: var(--accent);
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Earnings Estimator */
+    .estimator {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .slider-row {
+      margin: 18px 0;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .est-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .est-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .est-box small {
+      color: var(--muted);
+      display: block;
+      font-weight: 600;
+    }
+
+    .est-box strong {
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    /* Forms */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Roster Cards */
+    .roster-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .roster-badge.open {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .metric-strip {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .metric-strip span strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="switchView('overview')">
+        <div class="brand-badge">W</div>
+        <span>WayMarketTalent</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="overview" onclick="switchView('overview')">Overview</button>
+        <button class="nav-btn" data-view="creators" onclick="switchView('creators')">For Creators</button>
+        <button class="nav-btn" data-view="brands" onclick="switchView('brands')">For Brands</button>
+        <button class="nav-btn" data-view="roster" onclick="switchView('roster')">Roster &amp; Media Kits</button>
+      </nav>
+
+      <button class="nav-cta" onclick="switchView('creators', 'creator-form')">Partner With Us</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: OVERVIEW -->
+    <section id="view-overview" class="view active">
+      <div class="hero">
+        <div class="pill">Boutique YouTube Talent Management &amp; Sponsorships</div>
+        <h1>Connecting High-Trust Creators With Vetted Brand Sponsors</h1>
+        <p>We handle outbound sponsor pitching, rate negotiation, contract review, and campaign delivery—so creators stay focused on content and brands get measurable ROI.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="switchView('creators')">I’m a Creator (25K–250K+ Subs)</button>
+          <button class="btn-secondary" onclick="switchView('brands')">I’m a Brand / Sponsor</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="pill">For YouTube Creators</div>
+          <h3>Zero Upfront Fees. We Only Earn When You Do.</h3>
+          <p style="margin-bottom:16px;">Stop leaving sponsor revenue on the table or answering lowball emails alone. We pitch 1,000+ active sponsors across Tech, Finance, Productivity, Fitness, Gaming, and Lifestyle on your behalf.</p>
+          <button class="btn-primary" onclick="switchView('creators')">Explore Creator Representation →</button>
+        </div>
+
+        <div class="card">
+          <div class="pill green">For Brands &amp; Media Buyers</div>
+          <h3>Vetted Integrations With Engaged Audiences</h3>
+          <p style="margin-bottom:16px;">One point of contact from brief to live upload. Access vetted long-form YouTube creators with transparent average-view metrics, Tier-1 demographics, and reliable turnaround.</p>
+          <button class="btn-secondary" onclick="switchView('brands')">Request Roster &amp; Rates →</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>How WayMarketTalent Works</h2>
+        <p>Simple, transparent partnership built for speed and long-term deals.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-num">01</div>
+          <h3>Channel &amp; Audience Audit</h3>
+          <p>We benchmark your last 10 videos' average views, audience geography, and niche CPM to set realistic flat-fee + CPA rate cards.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">02</div>
+          <h3>Targeted Outbound Pitching</h3>
+          <p>We pitch vetted sponsors already buying mid-roll integrations in your exact vertical—handling follow-ups and rate negotiation.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">03</div>
+          <h3>Brief-to-Payout Execution</h3>
+          <p>You approve every brand before a deal is signed. We manage talking points, tracking links, deliverables, and invoicing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FOR CREATORS -->
+    <section id="view-creators" class="view">
+      <div class="hero">
+        <div class="pill">Creator Representation</div>
+        <h1>Turn Your Average Views Into Consistent Monthly Brand Deals</h1>
+        <p>Designed for growing YouTube channels (25K–250K+ subscribers) who want dedicated sponsorship sales without lock-in contracts or retainers.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToEl('creator-form')">Request a Free Brand Audit</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="stat-num">£0</div>
+          <h3>Upfront Retainer</h3>
+          <p>No setup fees or monthly charges—ever.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">80%</div>
+          <h3>Creator Payout</h3>
+          <p>You keep 80% of every deal we close; 20% agency commission.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">30 Days</div>
+          <h3>Non-Exclusive Trial</h3>
+          <p>Test our outbound deal flow risk-free with full transparency.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">100%</div>
+          <h3>Creative Approval</h3>
+          <p>You have final veto on every sponsor, script, and price.</p>
+        </div>
+      </div>
+
+      <div class="estimator">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h2>Sponsorship Earning Estimator</h2>
+          <p>Slide to your channel’s typical 30-day average views per long-form video (at a £22 / $28 mid-roll CPM benchmark).</p>
+        </div>
+        <div class="slider-row">
+          <div class="slider-labels">
+            <span>Average Views per Video:</span>
+            <span id="views-label" style="color:var(--primary);">35,000 views</span>
+          </div>
+          <input type="range" id="views-slider" min="5000" max="200000" step="5000" value="35000" oninput="updateEstimator()" />
+        </div>
+        <div class="est-results">
+          <div class="est-box">
+            <small>Est. Single Integration</small>
+            <strong id="est-single">£770</strong>
+          </div>
+          <div class="est-box">
+            <small>2 Integrations / Month (Your 80%)</small>
+            <strong id="est-two" style="color:var(--accent);">£1,232 / mo</strong>
+          </div>
+          <div class="est-box">
+            <small>4 Integrations / Month (Your 80%)</small>
+            <strong id="est-four" style="color:var(--primary);">£2,464 / mo</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="creator-form" class="form-card">
+        <div class="section-head">
+          <h2>Apply for Representation / Free Brand Audit</h2>
+          <p>Takes 45 seconds. Opens a pre-filled email directly to <strong>contact@waymarkettalent.com</strong>.</p>
+        </div>
+        <form onsubmit="submitCreatorForm(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Your Name / Channel Name *</label>
+              <input id="c-name" type="text" required placeholder="e.g. Alex / TechPulse" />
+            </div>
+            <div class="field">
+              <label for="c-url">YouTube Channel URL or @Handle *</label>
+              <input id="c-url" type="text" required placeholder="e.g. youtube.com/@yourchannel" />
+            </div>
+            <div class="field">
+              <label for="c-subs">Current Subscribers *</label>
+              <input id="c-subs" type="text" required placeholder="e.g. 68,000" />
+            </div>
+            <div class="field">
+              <label for="c-views">Avg Views per Long-Form Video *</label>
+              <input id="c-views" type="text" required placeholder="e.g. 25,000" />
+            </div>
+            <div class="field">
+              <label for="c-niche">Primary Niche *</label>
+              <select id="c-niche">
+                <option>Tech &amp; AI</option>
+                <option>Productivity &amp; Workspace</option>
+                <option>Personal Finance &amp; Business</option>
+                <option>Health, Fitness &amp; Nutrition</option>
+                <option>Education &amp; Learning</option>
+                <option>Gaming &amp; Hardware</option>
+                <option>Home, Lifestyle &amp; Travel</option>
+                <option>Beauty &amp; Skincare</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-email">Best Contact Email *</label>
+              <input id="c-email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field full">
+              <label for="c-notes">Anything else? (Past sponsors, upload frequency, target rate)</label>
+              <textarea id="c-notes" rows="3" placeholder="e.g. Uploading 2x/week, 65% US/UK audience, looking for 2–3 sponsors per month."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <button type="submit" class="btn-primary">Send Creator Application →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FOR BRANDS -->
+    <section id="view-brands" class="view">
+      <div class="hero">
+        <div class="pill green">Brand Partnerships &amp; Sponsorships</div>
+        <h1>High-Retention YouTube Integrations Without Agency Bloat</h1>
+        <p>We match performance and brand-awareness sponsors with vetted creators who command genuine viewer trust and clear conversion tracking.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToEl('brand-form')">Submit a Campaign Brief</button>
+          <button class="btn-secondary" onclick="switchView('roster')">View Current Roster</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Verified Engagement</h3>
+          <p>We pitch based on recent 10-video median views and real comment engagement—never inflated subscriber vanity numbers.</p>
+        </div>
+        <div class="card">
+          <h3>Native 60–90s Mid-Rolls</h3>
+          <p>Creators weave your product naturally into their workflow or tutorial, driving higher click-through and promo-code conversions.</p>
+        </div>
+        <div class="card">
+          <h3>Fast Turnaround</h3>
+          <p>Clear script approvals, pinned-comment links, UTM tracking, and single-invoice billing managed by founder Joumana.</p>
+        </div>
+      </div>
+
+      <div id="brand-form" class="form-card">
+        <div class="section-head">
+          <h2>Request Roster Matches &amp; Rate Cards</h2>
+          <p>Share your campaign goals below to receive tailored creator media kits within 24 hours.</p>
+        </div>
+        <form onsubmit="submitBrandForm(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="b-company">Brand / Agency Name *</label>
+              <input id="b-company" type="text" required placeholder="e.g. NordVPN / Growth Team" />
+            </div>
+            <div class="field">
+              <label for="b-email">Work Email *</label>
+              <input id="b-email" type="email" required placeholder="name@company.com" />
+            </div>
+            <div class="field">
+              <label for="b-niche">Target Creator Vertical *</label>
+              <select id="b-niche">
+                <option>Tech, AI &amp; Software</option>
+                <option>Productivity &amp; Creator Tools</option>
+                <option>Personal Finance &amp; Fintech</option>
+                <option>Health, Fitness &amp; Wellness</option>
+                <option>Education &amp; Career</option>
+                <option>Gaming &amp; Hardware</option>
+                <option>Lifestyle, Home &amp; Travel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b-budget">Campaign Budget Range *</label>
+              <select id="b-budget">
+                <option>£500 – £1,500 (Single Test Integration)</option>
+                <option>£1,500 – £5,000 (Multi-Video / Multi-Creator)</option>
+                <option>£5,000+ (Quarterly Ambassador Campaign)</option>
+                <option>Hybrid (Base Flat Fee + CPA / Affiliate)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="b-brief">Product URL, Target Geo &amp; Launch Window *</label>
+              <textarea id="b-brief" rows="3" required placeholder="e.g. Launching Q1 campaign targeting UK/US tech & productivity viewers with a 60s mid-roll + pinned link."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <button type="submit" class="btn-primary">Send Brand Brief →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ROSTER & MEDIA KITS -->
+    <section id="view-roster" class="view">
+      <div class="section-head">
+        <h2>Managed Talent Roster &amp; Media Kits</h2>
+        <p>Live roster snapshot. Contact <strong>contact@waymarkettalent.com</strong> for full audience demographics and Q1/Q2 integration slots.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="roster-badge">Tech &amp; Productivity</span>
+          <h3>Tech Lift (@techlift_)</h3>
+          <p>Actionable tech breakdowns, AI tools, and practical digital workflows for everyday power users.</p>
+          <div class="metric-strip">
+            <span><strong>8.7K+</strong> Subscribers</span>
+            <span><strong>Tier-1</strong> UK / US Reach</span>
+            <span><strong>60s</strong> Mid-Roll / Dedicated</span>
+          </div>
+          <button class="btn-secondary" style="width:100%;" onclick="switchView('brands', 'brand-form')">Book Tech Lift →</button>
+        </div>
+
+        <div class="card">
+          <span class="roster-badge open">Q1 Roster Slot Open</span>
+          <h3>Tech / AI Creator (50K–150K)</h3>
+          <p>Currently onboarding 2 established Tech, AI, or SaaS review channels for Q1 brand sponsorship campaigns.</p>
+          <div class="metric-strip">
+            <span><strong>£0</strong> Retainer</span>
+            <span><strong>80%</strong> Creator Share</span>
+            <span><strong>30-Day</strong> Trial</span>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="switchView('creators', 'creator-form')">Claim Creator Slot →</button>
+        </div>
+
+        <div class="card">
+          <span class="roster-badge open">Q1 Roster Slot Open</span>
+          <h3>Productivity / Finance Creator (50K–150K)</h3>
+          <p>Currently onboarding 2 creators in Productivity, Study, or Personal Finance with strong long-form retention.</p>
+          <div class="metric-strip">
+            <span><strong>£0</strong> Retainer</span>
+            <span><strong>80%</strong> Creator Share</span>
+            <span><strong>30-Day</strong> Trial</span>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="switchView('creators', 'creator-form')">Claim Creator Slot →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>WayMarketTalent</strong> · Founded by Joumana · Creator Management &amp; Sponsorship Partnerships</p>
+    <p style="margin-top:4px;">Direct Inquiries: <a href="mailto:contact@waymarkettalent.com" style="color:var(--primary);font-weight:600;text-decoration:none;">contact@waymarkettalent.com</a></p>
+  </footer>
+
+  <script>
+    function switchView(viewName, scrollTargetId) {
+      document.querySelectorAll('.view').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      var target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+      });
+
+      if (scrollTargetId) {
+        setTimeout(function () { scrollToEl(scrollTargetId); }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToEl(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateEstimator() {
+      var views = parseInt(document.getElementById('views-slider').value, 10) || 35000;
+      var cpm = 22; // £22 per 1,000 views benchmark
+      var singleGross = Math.round((views / 1000) * cpm);
+      var twoNet = Math.round(singleGross * 2 * 0.8);
+      var fourNet = Math.round(singleGross * 4 * 0.8);
+
+      document.getElementById('views-label').textContent = views.toLocaleString() + ' views';
+      document.getElementById('est-single').textContent = '£' + singleGross.toLocaleString();
+      document.getElementById('est-two').textContent = '£' + twoNet.toLocaleString() + ' / mo';
+      document.getElementById('est-four').textContent = '£' + fourNet.toLocaleString() + ' / mo';
+    }
+
+    function submitCreatorForm(e) {
+      e.preventDefault();
+      var name = document.getElementById('c-name').value.trim();
+      var url = document.getElementById('c-url').value.trim();
+      var subs = document.getElementById('c-subs').value.trim();
+      var views = document.getElementById('c-views').value.trim();
+      var niche = document.getElementById('c-niche').value;
+      var email = document.getElementById('c-email').value.trim();
+      var notes = document.getElementById('c-notes').value.trim();
+
+      var subject = encodeURIComponent('Creator Representation Application — ' + name);
+      var body = encodeURIComponent(
+        'Hi Joumana,\n\n' +
+        'I would like to apply for WayMarketTalent representation / a free brand audit:\n\n' +
+        '• Name / Channel: ' + name + '\n' +
+        '• YouTube URL / Handle: ' + url + '\n' +
+        '• Subscribers: ' + subs + '\n' +
+        '• Avg Views per Video: ' + views + '\n' +
+        '• Niche: ' + niche + '\n' +
+        '• Contact Email: ' + email + '\n' +
+        '• Notes: ' + (notes || 'N/A') + '\n\n' +
+        'Looking forward to hearing from you!'
+      );
+      window.location.href = 'mailto:contact@waymarkettalent.com?subject=' + subject + '&body=' + body;
+    }
+
+    function submitBrandForm(e) {
+      e.preventDefault();
+      var company = document.getElementById('b-company').value.trim();
+      var email = document.getElementById('b-email').value.trim();
+      var niche = document.getElementById('b-niche').value;
+      var budget = document.getElementById('b-budget').value;
+      var brief = document.getElementById('b-brief').value.trim();
+
+      var subject = encodeURIComponent('Brand Sponsorship Inquiry — ' + company);
+      var body = encodeURIComponent(
+        'Hi Joumana,\n\n' +
+        'We are looking to sponsor creators through WayMarketTalent:\n\n' +
+        '• Brand / Agency: ' + company + '\n' +
+        '• Work Email: ' + email + '\n' +
+        '• Target Vertical: ' + niche + '\n' +
+        '• Budget Range: ' + budget + '\n' +
+        '• Campaign Details:\n' + brief + '\n\n' +
+        'Please share relevant creator media kits and rates.'
+      );
+      window.location.href = 'mailto:contact@waymarkettalent.com?subject=' + subject + '&body=' + body;
+    }
+
+    updateEstimator();
+  </script>
+</body>
+</html>
